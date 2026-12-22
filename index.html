@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kek Atölyesi 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hareketli arka plan -->
+  <div class="bg">
+    <span class="bubble"></span><span class="bubble"></span><span class="bubble"></span>
+    <span class="bubble"></span><span class="bubble"></span><span class="bubble"></span>
+    <span class="bubble"></span><span class="bubble"></span><span class="bubble"></span>
+    <span class="bubble"></span>
+  </div>
+
+  <!-- Başlangıç ekranı -->
+  <section id="start-screen" class="screen active">
+    <h1 class="title">Kek Atölyesi</h1>
+    <p class="subtitle">Hayalindeki keki birlikte yapalım!</p>
+    <button id="start-btn" class="start-btn">Başla</button>
+  </section>
+
+  <!-- Fırın adımı -->
+  <section id="bake-screen" class="screen">
+    <ol class="steps">
+      <li class="current"><span>1</span>Pişir</li>
+      <li><span>2</span>Şekil</li>
+      <li><span>3</span>Kaplama</li>
+      <li><span>4</span>Süsle</li>
+      <li><span>5</span>Bitti</li>
+    </ol>
+    <div class="panel-wrap">
+      <aside class="panel show">
+        <h2 id="bake-title"></h2>
+        <p class="hint" id="bake-hint"></p>
+        <div id="flavor-row">
+          <h3>İç tat</h3>
+          <div class="flavors" id="bake-flavors"></div>
+          <h3>Malzemeler</h3>
+        </div>
+        <ul class="recipe" id="recipe"></ul>
+        <div class="progress" id="bake-progress"><i id="bake-bar"></i></div>
+        <button class="finish-btn" id="bake-action"></button>
+        <div class="nav"><button class="back" id="bake-skip">Bu adımı atla</button></div>
+      </aside>
+    </div>
+    <main class="stage">
+      <div class="cake-area">
+        <div id="bake-canvas" class="cake"></div>
+        <div id="bake-labels" class="bake-labels"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Oyun ekranı -->
+  <section id="game-screen" class="screen">
+    <!-- Üstteki adım göstergesi -->
+    <ol class="steps" id="steps">
+      <li class="done"><span>1</span>Pişir</li>
+      <li data-step="0"><span>2</span>Şekil</li>
+      <li data-step="1"><span>3</span>Kaplama</li>
+      <li data-step="2"><span>4</span>Süsle</li>
+      <li data-step="3"><span>5</span>Bitti</li>
+    </ol>
+
+    <!-- Üst başlık ve krema renkleri -->
+    <header class="top-title">
+      <h1 class="script">Bake it. Pipe it. Love it.</h1>
+      <p class="tagline">a pinch of sugar &middot; a whole lot of sparkle</p>
+      <div class="shade-row" id="shade-row">
+        <span class="script small">Pick your icing</span>
+        <div class="shade-dots" id="shade-dots"></div>
+      </div>
+    </header>
+
+    <div class="panel-wrap">
+      <!-- 1. Şekil -->
+      <aside class="panel" data-panel="0">
+        <h2>Kekin şekli</h2>
+        <div class="options" id="shape-options">
+          <button class="option selected" data-shape="round">
+            <span class="label">Yuvarlak</span><span class="mini" data-mini="round"></span>
+          </button>
+          <button class="option" data-shape="square">
+            <span class="label">Kare</span><span class="mini" data-mini="square"></span>
+          </button>
+          <button class="option" data-shape="heart">
+            <span class="label">Kalp</span><span class="mini" data-mini="heart"></span>
+          </button>
+        </div>
+        <h3>Kat sayısı</h3>
+        <div class="tips" id="tier-options">
+          <button data-tiers="1" class="selected">1 kat</button>
+          <button data-tiers="2">2 kat</button>
+          <button data-tiers="3">3 kat</button>
+        </div>
+        <div class="nav"><button class="next">İleri →</button></div>
+      </aside>
+
+      <!-- 2. Kaplama -->
+      <aside class="panel" data-panel="1">
+        <h2>Kaplama rengi</h2>
+        <div class="swatches" id="frosting-options"></div>
+        <h3>İç tat</h3>
+        <div class="flavors" id="flavor-options"></div>
+        <div class="nav"><button class="back">← Geri</button><button class="next">İleri →</button></div>
+      </aside>
+
+      <!-- 3. Süsle: araçlar -->
+      <aside class="panel" data-panel="2">
+        <h2>Süsle</h2>
+        <p class="hint">Sıkma torbasına tıkla, imlecin torba olsun. Kekin üstünde basılı tutup gezdir. İnce yazı ucuyla yazı da yazabilirsin.</p>
+        <p class="touch-hint">Torbaya dokun, sonra kekte parmağını gezdir. Süsleri kekin üstüne sürükle.</p>
+        <h3>Krema ucu</h3>
+        <div class="tips tip-types" id="tip-types">
+          <button data-tip="star" class="selected"><span class="tip-ico">✳︎</span>Yıldız</button>
+          <button data-tip="round"><span class="tip-ico">●</span>Damla</button>
+          <button data-tip="line"><span class="tip-ico">✎</span>İnce yazı</button>
+        </div>
+        <h3>Boyut</h3>
+        <div class="tips" id="tip-options">
+          <button data-size="0.7">Küçük</button>
+          <button data-size="1" class="selected">Orta</button>
+          <button data-size="1.4">Büyük</button>
+        </div>
+        <div class="tools">
+          <button class="tool-btn" id="undo-btn">↶ Geri al</button>
+          <button class="tool-btn" id="clear-btn">🗑 Temizle</button>
+        </div>
+        <p class="hint small">Kekin üstündeki bir süsü tutup dışarı bırakırsan silinir.</p>
+        <button class="finish-btn" id="finish-btn">Bitir ✓</button>
+        <div class="nav"><button class="back">← Kaplamaya dön</button></div>
+      </aside>
+
+      <!-- 4. Bitti -->
+      <aside class="panel" data-panel="3">
+        <h2>Afiyet olsun! 🎉</h2>
+        <p class="hint" id="summary"></p>
+        <button class="finish-btn" id="slice-btn">Dilimle</button>
+        <div class="tools">
+          <button class="tool-btn" id="photo-btn">Fotoğrafı indir</button>
+        </div>
+        <p class="hint small" id="saved-note"></p>
+        <div class="nav column">
+          <button class="back">← Süslemeye dön</button>
+          <button class="restart">Yeni kek yap</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Sağ taraf: sıkma torbası ve sepetler -->
+    <aside class="side-right" id="side-right">
+      <div class="bag-holder">
+        <div class="bag-big" id="bag-big" title="Tıkla: torbayı eline al / bırak"></div>
+        <div class="bag-info">
+          <strong>Sıkma torbası</strong>
+          <span>Tıkla: eline al</span>
+          <span>Kekte basılı tut: sık</span>
+          <span>Tekrar tıkla ya da Esc: bırak</span>
+          <button class="bag-color-name" id="bag-color-name" type="button"></button>
+        </div>
+        <div class="color-pop" id="color-pop"></div>
+      </div>
+      <div class="basket-grid" id="baskets"></div>
+    </aside>
+
+    <main class="stage">
+      <div class="cake-area">
+        <div id="cake" class="cake"></div>
+        <div class="turner" id="turner">
+          <button data-turn="-1" aria-label="Sola çevir" title="Basılı tut: sola çevir">↻</button>
+          <span>360°</span>
+          <button data-turn="1" aria-label="Sağa çevir" title="Basılı tut: sağa çevir">↺</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Sürüklenen süs ve sıkma torbası imleci -->
+    <div id="ghost" class="ghost"></div>
+    <div id="bag-float" class="bag-float"></div>
+
+    <div id="confetti" class="confetti"></div>
+  </section>
+
+  <!-- Galeri -->
+  <button id="gallery-btn" class="gallery-btn">Galerim <b></b></button>
+  <div id="gallery" class="gallery">
+    <div class="gallery-box">
+      <header><h2 class="script">My cakes</h2><button id="gallery-close" aria-label="Kapat">✕</button></header>
+      <p id="gallery-empty">Henüz kek yok. Bir kek bitirdiğinde burada görünecek.</p>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
