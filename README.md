@@ -2,15 +2,19 @@
 
 Tarayıcıda çalışan, hareketli bir kek yapma oyunu.
 
-## Çalıştırma
-Kek artık Three.js ile gerçek 3D çiziliyor ve JavaScript modülleri kullanılıyor. Bu yüzden dosyayı çift tıklayarak değil, bir yerel sunucuyla açmak gerekiyor:
+**▶ Oyna: https://aylin-akagndz.github.io/web-cake/**
+
+Telefonda ve bilgisayarda çalışır, kurulum gerekmez.
+
+## Kendi bilgisayarında çalıştırma
+Kek Three.js ile 3D çiziliyor ve JavaScript modülleri kullanılıyor. Bu yüzden dosyayı çift tıklayarak değil, bir yerel sunucuyla açmak gerekiyor:
 - VS Code'da **Live Server** ile `index.html` → "Open with Live Server", ya da
 - terminalde klasörün içinde `python3 -m http.server` ve tarayıcıda `http://localhost:8000`
 
 Three.js `vendor/three/` klasöründe hazır geliyor (MIT lisansı), internetten indirmeye gerek yok.
 
-## Şu ana kadar
-- Hareketli soft pembe arka plan
+## Özellikler
+- Hareketli pembe pötikare arka plan
 - Başla butonu
 - Yukarıdan altlığa düşen 3D kek (ışık, gölge, krema dokusu, tırtıklı metal altlık)
 - Şekil seçimi: yuvarlak, kare, kalp
@@ -24,5 +28,5 @@ Three.js `vendor/three/` klasöründe hazır geliyor (MIT lisansı), internetten
 - Biten keki PNG olarak indirme
 - Galerim: biten kekler tarayıcıda (localStorage) saklanır, yeniden açılıp düzenlenebilir
 
-## Canlıya alma
-Saf HTML/CSS/JS olduğu için GitHub Pages, Netlify veya Vercel ile doğrudan yayınlanabilir.
+## Yayın
+Site GitHub Pages ile `main` dalından yayınlanıyor. Bu dala yüklenen değişiklikler birkaç dakika içinde siteye yansır.
